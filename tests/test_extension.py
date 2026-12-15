@@ -203,6 +203,13 @@ class TestExtension:
         for k, v in expected_config.items():
             assert app.config[k] == v
 
+    def test_config_file_with_tags(self, make_app, monkeypatch):
+        monkeypatch.setenv("PROJECT", "dev")
+        app = make_app("html", srcdir=basedir / "multipleconfs", tags=["internal"])
+        app.build()
+
+        assert app.config.project == "Dev internal"
+
     def test_not_using_config_file(self, make_app, monkeypatch):
         monkeypatch.setenv("PROJECT", "user")
         config = {
