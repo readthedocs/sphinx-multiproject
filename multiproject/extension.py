@@ -54,7 +54,9 @@ def _override_config(app, config):
         if config_file.exists():
             project_config.update(
                 eval_config_file(
-                    filename=str(config_file),
+                    filename=(
+                        config_file if sphinx_version >= (9, 0, 0) else str(config_file)
+                    ),
                     tags=None,
                 )
             )
