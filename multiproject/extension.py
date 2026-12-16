@@ -57,7 +57,7 @@ def _override_config(app, config):
                     filename=(
                         config_file if sphinx_version >= (9, 0, 0) else str(config_file)
                     ),
-                    tags=None,
+                    tags=app.tags,
                 )
             )
         else:
