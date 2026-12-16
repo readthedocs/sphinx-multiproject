@@ -6,7 +6,7 @@ commands:
     parameters:
       envs:
         type: string
-        default: "sphinx6,sphinx7,sphinx8,sphinxlatest"
+        default: "sphinx6,sphinx7,sphinx8,sphinx9,sphinxlatest"
     steps:
       - checkout
       - run: pip install --user tox
@@ -24,7 +24,8 @@ jobs:
     docker:
       - image: 'cimg/python:3.10'
     steps:
-      - run-tox
+      - run-tox:
+          envs: "sphinx6,sphinx7,sphinx8,sphinxlatest"
   py311:
     docker:
       - image: 'cimg/python:3.11'
